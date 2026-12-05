@@ -1,0 +1,14 @@
+{
+  "name": "Basketball Training",
+  "short_name": "BB Training",
+  "description": "Таймер интервалов, библиотека упражнений и дневник баскетбольных тренировок",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#141414",
+  "lang": "ru",
+  "icons": [
+    { "src": "icons/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
