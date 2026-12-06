@@ -124,6 +124,22 @@
     <div id="net-status" class="net"></div>
   </div>
 
+  <dialog id="exercise-help" class="exercise-help" aria-labelledby="exercise-help-title">
+    <header class="help-header">
+      <div>
+        <p class="help-kicker">Как выполнять</p>
+        <h2 id="exercise-help-title"></h2>
+      </div>
+      <form method="dialog">
+        <button class="help-close" aria-label="Закрыть подсказку" autofocus>×</button>
+      </form>
+    </header>
+    <p id="exercise-help-volume" class="help-volume"></p>
+    <ol id="exercise-help-steps" class="help-steps"></ol>
+    <p class="help-tip"><strong>На что обратить внимание:</strong> <span id="exercise-help-tip"></span></p>
+    <a id="exercise-help-source" class="help-source" target="_blank" rel="noopener noreferrer" hidden></a>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 </html>
