@@ -59,12 +59,23 @@ body::after {
 }
 .hero-user { display: flex; gap: 12px; align-items: center; }
 .avatar {
-  width: 52px; height: 52px; border-radius: 50%;
-  background: var(--grad); display: grid; place-items: center;
-  font-size: 1.6rem; box-shadow: 0 4px 18px rgba(255, 90, 40, .35);
+  flex-shrink: 0; width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(255, 183, 117, .4); overflow: visible;
+  background: #17171c; display: grid; place-items: center;
+  box-shadow: 0 4px 18px rgba(255, 90, 40, .35);
   animation: ballIn .8s var(--ease-spring) both, float 5s ease-in-out 1s infinite;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.avatar img { width: 100%; height: 100%; object-fit: contain; }
+.avatar-edit {
+  position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px;
+  display: grid; place-items: center; border: 1px solid #805537; border-radius: 50%;
+  background: #262127; color: #ffb775; font-size: .74rem; line-height: 1;
+}
+.avatar-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.avatar-option { display: grid; justify-items: center; gap: 6px; padding: 8px; font-size: .85rem; overflow-wrap: anywhere; }
+.avatar-option img { display: block; width: min(100%, 110px); aspect-ratio: 1; object-fit: contain; }
+.avatar-option[aria-pressed="true"] { border-color: #ffb775; background: var(--grad-soft); }
+.avatar:focus-visible, .avatar-option:focus-visible { outline: 2px solid #ffb775; outline-offset: 3px; }
 @keyframes ballIn { from { transform: scale(0) rotate(-180deg); } to { transform: scale(1) rotate(0); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .hey { color: var(--muted); font-size: .85rem; }

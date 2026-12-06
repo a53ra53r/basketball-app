@@ -14,7 +14,10 @@
 
     <header class="hero">
       <div class="hero-user">
-        <div class="avatar"><img src="icons/profile.png" alt="Профиль" /></div>
+        <button type="button" class="avatar" id="avatar-button" aria-label="Выбрать аватар" aria-haspopup="dialog" aria-controls="avatar-dialog" title="Выбрать аватар">
+          <img id="profile-avatar" src="icons/profile.png" alt="" />
+          <span class="avatar-edit" aria-hidden="true">✎</span>
+        </button>
         <div>
           <div class="hey">Привет,</div>
           <div class="name" id="user-name" title="Нажми, чтобы изменить имя">Атлет</div>
@@ -123,6 +126,25 @@
     </nav>
     <div id="net-status" class="net"></div>
   </div>
+
+  <dialog id="avatar-dialog" class="exercise-help" aria-labelledby="avatar-title">
+    <header class="help-header">
+      <h2 id="avatar-title">Выбери аватар</h2>
+      <form method="dialog">
+        <button class="help-close" aria-label="Закрыть" autofocus>×</button>
+      </form>
+    </header>
+    <div class="avatar-options" role="group" aria-label="Варианты аватара">
+      <button type="button" class="avatar-option" data-avatar="player" aria-pressed="true">
+        <img src="icons/profile.png" alt="" />
+        <span>Баскетболист</span>
+      </button>
+      <button type="button" class="avatar-option" data-avatar="girl" aria-pressed="false">
+        <img src="icons/profile-girl.png" alt="" />
+        <span>Баскетболистка</span>
+      </button>
+    </div>
+  </dialog>
 
   <dialog id="exercise-help" class="exercise-help" aria-labelledby="exercise-help-title">
     <header class="help-header">

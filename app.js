@@ -33,6 +33,27 @@ renderNet();
   });
 })();
 
+// ---------- Аватар профиля ----------
+(function profileAvatar() {
+  const key = 'bball_avatar';
+  const button = document.getElementById('avatar-button');
+  const portrait = document.getElementById('profile-avatar');
+  const dialog = document.getElementById('avatar-dialog');
+  const options = [...dialog.querySelectorAll('[data-avatar]')];
+  function render(choice) {
+    const selected = options.find(option => option.dataset.avatar === choice) || options[0];
+    portrait.src = selected.querySelector('img').getAttribute('src');
+    options.forEach(option => option.setAttribute('aria-pressed', String(option === selected)));
+  }
+  render(localStorage.getItem(key));
+  button.addEventListener('click', () => dialog.showModal());
+  options.forEach(option => option.addEventListener('click', () => {
+    localStorage.setItem(key, option.dataset.avatar);
+    render(option.dataset.avatar);
+    dialog.close();
+  }));
+})();
+
 // ---------- Таймер ----------
 const clockEl = document.getElementById('clock');
 const phaseEl = document.getElementById('phase-label');

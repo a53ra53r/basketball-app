@@ -1,8 +1,8 @@
-const CACHE = 'bball-v12';
+const CACHE = 'bball-v13';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.json', './icons/icon.svg',
   './icons/logo.png', './icons/workout.png', './icons/add.png', './icons/exercises.png',
-  './icons/profile.png', './icons/calendar.png', './icons/stats.png', './icons/target.png',
+  './icons/profile.png', './icons/profile-girl.png', './icons/calendar.png', './icons/stats.png', './icons/target.png',
   './icons/timer.png', './icons/settings.png'
 ];
 
