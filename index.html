@@ -118,11 +118,11 @@
       </section>
     </main>
 
-    <nav class="bottomnav">
-      <button class="tab active" data-tab="workout"><span class="ico"><img src="icons/workout.png" alt="" /></span>Тренировка</button>
-      <button class="tab" data-tab="exercises"><span class="ico"><img src="icons/exercises.png" alt="" /></span>Упражнения</button>
-      <button class="tab" data-tab="timer"><span class="ico"><img src="icons/timer.png" alt="" /></span>Таймер</button>
-      <button class="tab" data-tab="stats"><span class="ico"><img src="icons/stats.png" alt="" /></span>Статистика</button>
+    <nav class="bottomnav" aria-label="Разделы приложения">
+      <button type="button" class="tab active" data-tab="workout" aria-pressed="true"><span class="ico" aria-hidden="true"><img class="ico-off" src="icons/nav-workout-off.png" alt="" /><img class="ico-on" src="icons/nav-workout-on.png" alt="" /></span>Тренировка</button>
+      <button type="button" class="tab" data-tab="exercises" aria-pressed="false"><span class="ico" aria-hidden="true"><img class="ico-off" src="icons/nav-exercises-off.png" alt="" /><img class="ico-on" src="icons/nav-exercises-on.png" alt="" /></span>Упражнения</button>
+      <button type="button" class="tab" data-tab="timer" aria-pressed="false"><span class="ico" aria-hidden="true"><img class="ico-off" src="icons/nav-timer-off.png" alt="" /><img class="ico-on" src="icons/nav-timer-on.png" alt="" /></span>Таймер</button>
+      <button type="button" class="tab" data-tab="stats" aria-pressed="false"><span class="ico" aria-hidden="true"><img class="ico-off" src="icons/nav-stats-off.png" alt="" /><img class="ico-on" src="icons/nav-stats-on.png" alt="" /></span>Статистика</button>
     </nav>
     <div id="net-status" class="net"></div>
   </div>

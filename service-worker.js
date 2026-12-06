@@ -1,9 +1,13 @@
-const CACHE = 'bball-v13';
+const CACHE = 'bball-v14';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.json', './icons/icon.svg',
   './icons/logo.png', './icons/workout.png', './icons/add.png', './icons/exercises.png',
   './icons/profile.png', './icons/profile-girl.png', './icons/calendar.png', './icons/stats.png', './icons/target.png',
-  './icons/timer.png', './icons/settings.png'
+  './icons/timer.png', './icons/settings.png',
+  './icons/nav-workout-off.png', './icons/nav-workout-on.png',
+  './icons/nav-exercises-off.png', './icons/nav-exercises-on.png',
+  './icons/nav-timer-off.png', './icons/nav-timer-on.png',
+  './icons/nav-stats-off.png', './icons/nav-stats-on.png'
 ];
 
 self.addEventListener('install', e => {
