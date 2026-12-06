@@ -175,7 +175,7 @@ const helpTip = document.getElementById('exercise-help-tip');
 const helpSource = document.getElementById('exercise-help-source');
 
 function helpButton(idx, name) {
-  return `<button type="button" class="exercise-help-btn" data-help="${idx}" aria-haspopup="dialog" aria-label="Как выполнять: ${escapeHtml(name)}">Как выполнять</button>`;
+  return `<button type="button" class="exercise-help-btn" data-help="${idx}" aria-haspopup="dialog" aria-label="Как выполнять: ${escapeHtml(name)}" title="Как выполнять"><span aria-hidden="true">?</span></button>`;
 }
 
 function handleHelpClick(event) {
@@ -226,9 +226,11 @@ function renderExercises() {
           <div class="cat">${e.cat}</div>
           <strong>${e.name}</strong><br>
           <small>${e.detail}</small>
+        </div>
+        <div class="exercise-actions">
+          <button class="add-ex${added ? ' added' : ''}" data-idx="${e.idx}" title="${added ? 'Уже в тренировке' : 'В мою тренировку'}">${added ? '✓' : '+'}</button>
           ${helpButton(e.idx, e.name)}
         </div>
-        <button class="add-ex${added ? ' added' : ''}" data-idx="${e.idx}" title="${added ? 'Уже в тренировке' : 'В мою тренировку'}">${added ? '✓' : '+'}</button>
       </li>`;
     }).join('');
 }
@@ -277,9 +279,11 @@ function renderWorkout() {
           <div class="cat">${e.cat || 'Своё'}</div>
           <strong class="check-name">${escapeHtml(e.name)}</strong><br>
           <small>${escapeHtml(libraryExercise?.detail ?? e.detail ?? '')}</small>
+        </div>
+        <div class="exercise-actions">
+          <button class="remove-ex" data-id="${e.id}" title="Убрать">✕</button>
           ${libraryExercise ? helpButton(idx, libraryExercise.name) : ''}
         </div>
-        <button class="remove-ex" data-id="${e.id}" title="Убрать">✕</button>
       </div>
       <div class="ex-data">
         <label>мин<input type="number" class="ex-input" data-id="${e.id}" data-field="minutes" value="${d.minutes ?? ''}" min="0" max="600" placeholder="0" /></label>
@@ -301,6 +305,7 @@ workoutEl.addEventListener('click', e => {
     renderWorkout(); renderExercises();
     return;
   }
+  if (e.target.closest('.exercise-actions')) return;
   const row = e.target.closest('.check-row'); if (!row) return;
   const item = row.closest('.check-item');
   const id = item.dataset.id;
